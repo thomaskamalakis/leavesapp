@@ -1,0 +1,155 @@
+{% extends 'leavesapp/adminbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {{ form.media }}
+  <style>
+  span.select2-selection.select2-selection--single {
+  height: 38px;
+  padding: 5px;
+  }
+
+  span.select2-selection__placeholder {
+    font-size: 16px;
+  }
+
+  </style>
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="row">
+      <div class="col">
+        <button type="submit" name="submit" class="btn btn-primary">Αναζήτηση</button>
+      </div>      
+    </div>    
+  </form>
+  
+  {% if stats %}
+  </br>
+
+  <div class="row">
+    <div class="col">
+    <h6> Κανονική Άδεια </h6>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <h7> Εγκεκριμένη</h7>
+      <p> {{ stats.approved.timeoff.days }} ημέρες </p>
+    </div>
+    <div class="col">
+      <h7> Απορριφθείσα </h7>
+      <p> {{ stats.declined.timeoff.days }} ημέρες </p>
+    </div>
+    <div class="col">
+      <h7> Εκκρεμούσα </h7>
+      <p> {{ stats.pending.timeoff.days }} ημέρες </p>
+    </div>
+  </div>
+  </br>
+  <div class="row">
+    <div class="col">
+      <div class="row">
+        <div class="col">
+        <h6> Αναρρωτική Άδεια </h6>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <h7> Εγκεκριμένη</h7>
+          <p> {{ stats.approved.sick.days }} ημέρες </p>
+        </div>
+        <div class="col">
+          <h7> Απορριφθείσα </h7>
+          <p> {{ stats.declined.sick.days }} ημέρες </p>
+        </div>
+        <div class="col">
+          <h7> Εκκρεμούσα </h7>
+          <p> {{ stats.pending.sick.days }} ημέρες </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+        <div class="row">
+            <div class="col">
+            <h6> Γονική Άδεια </h6>
+            </div>
+            </div>
+            <div class="row">
+            <div class="col">
+                <h7> Εγκεκριμένη</h7>
+                <p> {{ stats.approved.parental.hours }} ώρες </p>
+            </div>
+            <div class="col">
+                <h7> Απορριφθείσα </h7>
+                <p> {{ stats.declined.parental.hours }} ώρες </p>
+            </div>
+            <div class="col">
+                <h7> Εκκρεμούσα </h7>
+                <p> {{ stats.pending.parental.hours }} ώρες </p>
+            </div>
+        </div>
+    </div>
+  </div>
+</br>
+  <div class="row">
+    <div class="col">
+    <h6> Ωριαία Άδεια </h6>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <h7> Εγκεκριμένη</h7>
+      <p> {{ stats.approved.hourly.hours }} ώρες </p>
+    </div>
+    <div class="col">
+      <h7> Απορριφθείσα </h7>
+      <p> {{ stats.declined.hourly.hours }} ώρες </p>
+    </div>
+    <div class="col">
+      <h7> Εκκρεμούσα </h7>
+      <p> {{ stats.pending.hourly.hours }} ώρες </p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if leaves %}
+  <table id = "leaves" class="table">
+    <thead>
+      <tr>        
+        <th scope="col">Ημερομηνία</th>
+        <th scope="col">Εργαζόμενος</th>
+        <th scope="col">Τύπος</th>
+        <th scope="col">Κατάσταση</th>        
+      </tr>
+    </thead>    
+  </tbody>
+  {% for leave in leaves %}
+  <tr onclick="window.location.replace('{% url 'leavesapp:hr_leave_detail' leave.id %}');">
+    <td>
+    {{ leave.created_date|date:"d-m-Y" }}
+    </td>
+    <td>
+      <a href="{{ leave.applicant.hr_review_url }}">
+        {{ leave.applicant.display_name }}
+        </a>
+    </td>    
+    <td>
+    {{ leave.leave_type }}
+    </td>
+    <td>
+    {{ leave.status }}
+    </td>
+            
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχουν βρεθεί αιτήσεις άδειων με τα παραπάνω κριτήρια.</p>
+
+  {% endif %}
+
+  {% endblock %}

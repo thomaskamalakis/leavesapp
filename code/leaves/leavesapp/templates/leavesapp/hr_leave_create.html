@@ -1,0 +1,43 @@
+{% extends 'leavesapp/adminbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {% if title %}
+  <h4> {{ title }}</h4>
+  {% endif %}
+
+  {{ form.media }}
+  <style>
+  span.select2-selection.select2-selection--single {
+  height: 38px;
+  padding: 5px;
+  }
+
+  span.select2-selection__placeholder {
+    font-size: 16px;
+  }
+
+  </style>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="row">
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Αποθήκευση</button>
+      </div>      
+    </div>    
+  </form>
+  {% if picker_fields %}
+  <script>
+  {% for field in picker_fields %}
+    $( function() {
+    $( "#id_{{field}}" ).datepicker({
+      dateFormat: "dd-mm-yy"
+     });
+    document.getElementById('id_{{field}}').readOnly = true;
+  } );
+  {% endfor %}
+  </script>
+  {% endif %}
+
+{% endblock %}

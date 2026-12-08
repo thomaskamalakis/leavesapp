@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16
+    container_name: leaves-db
+    restart: unless-stopped
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${POSTGRES_NAME:-postgres}
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+  web:
+    build: .
+    command: "gunicorn --workers=10 --bind=0.0.0.0:8000 leaves.wsgi:application"
+    container_name: leaves-web
+    restart: unless-stopped
+    volumes:
+      - ./code/leaves:/code
+      - static:/code/static
+      - ./media:/code/media
+    env_file: .env
+    environment:
+      - POSTGRES_HOST=leaves-db
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx
+    volumes:
+      - static:/static
+      - ./media:/media
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/nginx.conf
+      - ./nginx/certs:/etc/nginx/certs:ro
+    restart: unless-stopped
+    ports:
+      - "30081:30081"
+    depends_on:
+      - web
+    container_name: leaves-nginx
+
+volumes:
+  static:

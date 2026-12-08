@@ -1,0 +1,50 @@
+csv;type;sub_type
+ ΥΠΗΡΕΣΙΑΚΗ;SPECIAL;SERVICE
+ΑΔΕΙΑ  ΑΣΘΕΝΕΙΑΣ ΤΕΚΝΟΥ ;SPECIAL;SICK_CHILD
+ΑΔΕΙΑ ΑΝΑΤΡΟΦΗΣ ΤΕΚΝΟΥ;SPECIAL;RAISE_CHILD
+ΑΔΕΙΑ ΑΣΘΕΝΕΙΑΣ ΤΕΚΝΟΥ;SPECIAL;SICK_CHILD
+ΑΔΕΙΑ ΑΣΘΕΝΕΙΑΣ ΤΕΚΝΟΥ (COVID-19);SPECIAL;SICK_CHILD
+ΑΔΕΙΑ ΕΞΕΤΑΣΕΩΝ;SPECIAL;EXAMS
+ΑΔΕΙΑ ΕΞΕΤΑΣΕΩΝ ;SPECIAL;EXAMS
+ΑΔΕΙΑ ΜΟΝΟΓΟΝΕΪΚΗΣ ΟΙΚΟΓΕΝΕΙΑΣ;SPECIAL;SINGLE_PARENT
+ΑΔΕΙΑ COVID-19;SICK;
+ΑΔΥΝΑΜΙΑ ΜΕΤΑΚΙΝΗΣΗΣ;OTHER;
+ΑΙΜΟΔΟΣΙΑΣ;SPECIAL;BLOOD_DONATION
+ΑΙΜΟΔΟΤΙΚΗ;SPECIAL;BLOOD_DONATION
+ΑΝΑΡΡΩΤΙΚΗ;SICK;
+ΑΝΑΡΡΩΤΙΚΗ ;SICK;
+ΑΝΑΡΡΩΤΙΚΗ (COVID-19);SICK;
+ΑΝΑΡΡΩΤΙΚΗ Υ.Δ.;SICK;
+ΑΝΑΡΡΩΤΙΚΗ Υ.Δ. ;SICK_BY_DEC;
+ΑΝΑΡΡΩΤΙΚΗ ΥΔ;SICK_BY_DEC;
+ΑΝΑΡΡΩΤΙΚΗ Χ.Γ.;SICK;
+ΑΝΑΡΡΩΤΙΚΗ Χ.Γ. ;SICK;
+ΑΝΑΡΡΩΤΙΚΗ COVID;SICK;
+ΑΝΑΡΡΩΤΙΚΗ COVID-19;SICK;
+ΑΠΕΡΓΙΑ;;
+ΑΣΘΕΝΕΙΑΣ ΤΕΚΝΟΥ;SPECIAL;SICK_CHILD
+ΓΟΝΙΚΗ;PARENTAL;
+ΔΥΣΚΟΛΙΑ ΜΕΤΑΚΙΝΗΣΗΣ;;
+ΕΙΔΙΚΗ;SPECIAL;OTHER
+ΕΙΔΙΚΗ ;SPECIAL;OTHER
+ΕΙΔΙΚΗ ΑΔΕΙΑ (ΠΑΡ. 2 ΚΑΙ 4 ΑΡΘΡΟΥ 50 Υ.Κ.);SPECIAL;SPECIAL
+ΕΙΔΙΚΗ- ΥΠΗΡΕΣΙΑΚΗ;SPECIAL;SERVICE
+ΕΚΛΟΓΩΝ;SPECIAL;ELECTORAL
+ΕΞΕΤΑΣΕΩΝ;SPECIAL;EXAMS
+ΕΞΕΤΑΣΕΩΝ ;SPECIAL;EXAMS
+ΕΟΡΤΑΣΤΙΚΗ;SPECIAL;CHECK_DATE
+ΕΠΙΜΟΡΦΩΤΙΚΗ;SPECIAL;EDUCATIONAL
+ΕΤΗΣΙΟΣ ΓΥΝΑΙΚΟΛΟΓΙΚΟΣ ΕΛΕΓΧΟΣ;SPECIAL;CHECKUP
+ΘΑΝΑΤΟΥ;SPECIAL;LOSS
+ΘΕΡΙΝΗ;TIMEOFF;
+ΚΑΝΟΝΙΚΗ;TIMEOFF;
+ΚΑΝΟΝΙΚΗ ;TIMEOFF;
+ΚΑΝΟΝΙΚΗ (ΤΟ ΑΛΛΑΞΕ);TIMEOFF;
+ΚΑΝΟΝΙΚΗ ΑΔΕΙΑ;TIMEOFF;
+ΜΕΤΑΚΙΝΗΣΗΣ;;
+ΜΟΝΟΓΟΝΕΪΚΗ;SPECIAL;SINGLE_PARENT
+Τύπος Άδειας;;
+ΥΠΕΥΘΥΝΗ ΔΗΛΩΣΗ;SICK_BY_DEC;
+ΥΠΗΡΕΣΙΑΚΗ;SPECIAL;SERVICE
+ΥΠΗΡΕΣΙΑΚΗΣ ΕΚΠΑΙΔΕΥΣΗΣ;SPECIAL;EDUCATIONAL
+KANONIKH;TIMEOFF;

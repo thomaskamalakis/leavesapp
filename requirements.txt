@@ -1,0 +1,16 @@
+Django==4.2.7
+django-auth-ldap==4.6.0
+django-crispy-forms==2.1
+psycopg-binary
+python-ldap==3.4.4
+psycopg==3.1.13
+crispy-bootstrap4==2023.1
+django-autocomplete-light
+django-bootstrap-datepicker-plus
+gunicorn
+django-extensions
+google-api-python-client 
+google-auth-httplib2 
+google-auth-oauthlib
+django_rest_framework
+celery

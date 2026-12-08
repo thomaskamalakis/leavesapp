@@ -1,0 +1,22 @@
+<h2> {{ data.table_title }} </h2>
+</br>
+{% if data.rows %}    
+<script>
+    $(document).ready(function() {
+      $('#{{ data.tablename }}').DataTable();
+    });
+  </script>
+<table id = {{ data.table_name }} class="table">
+    <thead>
+      <tr>
+        {% for header in data.headers %}
+        <th scope="col">{{ header }}</th>
+        {% endfor %}        
+      </tr>
+    </thead>    
+  </tbody>
+  </tbody>
+  </table>
+  {% else %}
+  <p> {{ data.empty_msg }} </p>
+  {% endif %}

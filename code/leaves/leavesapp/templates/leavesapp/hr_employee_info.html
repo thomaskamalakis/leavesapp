@@ -1,0 +1,58 @@
+{% extends 'leavesapp/adminbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+{% if not backlink %}
+<a href="{% url 'leavesapp:profile' %}"> << Επιστροφή στην αρχική </a>
+{% else %}
+<a href="{{ backlink }}"> << Επιστροφή στην αρχική </a>
+{% endif %}
+</br> 
+</br>
+</br> 
+</br>
+<h4> Στοιχεία </h4>
+<p> Όνομα: {{ employee.given_name }} </p>
+<p> Επώνυμο: {{ employee.surname }} </p>
+<p> Τμήμα: {{ employee.department.title }} </p>
+</br>
+<div class="row justify-content-center">
+<h4> Στατιστικά </h4>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-3 stats-box">
+<h6> Κανονική {{ employee.stats.thisyear }} </h6>
+<p> Εγκεκριμένη: <b> {{ employee.stats.timeoff.thisyear }} ημ. </b> (όριο: {{ employee.stats.timeoff.thisyearlimit }}, υπ.: {{ employee.stats.timeoff.thisyearleft }})</p>
+</div>
+<div class="col-lg-3 stats-box">
+  <h6> Κανονική {{ employee.stats.lastyear }} </h6>
+  <p> Εγκεκριμένη: <b> {{ employee.stats.timeoff.lastyear }} ημ. </b> (όριο: {{ employee.stats.timeoff.lastyearlimit }}, υπ.: {{ employee.stats.timeoff.lastyearleft }})</p>
+</div>
+<div class="col-lg-3 stats-box">
+    <h6> Αναρρωτική με ΥΔ {{ employee.stats.thisyear }} </h6>
+    <p> Εγκεκριμένη: <b> {{ employee.stats.sick_by_dec.taken }} ημ. </b> (όριο: {{ employee.stats.sick_by_dec.limit }}, υπ.: {{ employee.stats.sick_by_dec.left }})</p>      
+  </div>
+</div> 
+<div class="row justify-content-center">
+  <div class="col-lg-3 stats-box">
+    <h6> Ωριαία </h6>
+    <p>{{ employee.stats.thismonth }} / {{ employee.stats.thisyear }}: <b> {{ employee.stats.hourly.thismonth }} ωρ. </b> (όριο: {{ employee.stats.hourly.thismonthleft }}) </p>
+    <p>{{ employee.stats.nextmonth }} / {{ employee.stats.thisyear }}: <b> {{ employee.stats.hourly.nextmonth }} ωρ. </b> (όριο: {{ employee.stats.hourly.limit }})</p>
+</div>
+<div class="col-lg-3 stats-box">
+  <h6> Γονική </h6>
+  <p>{{ employee.stats.thisyear }}: <b> {{ employee.stats.parental.thisyear }} ωρ. </b> (όριο: {{ employee.stats.parental.limit }}) </p>  
+</div>
+</div>
+<div class="row justify-content-center">
+  <div class="col-lg-6 stats-box">
+    <h6> Ειδική {{ employee.stats.thisyear }} </h6>
+    {% for k, s in employee.stats.special.items %}
+    <p> {{ s }} </p>
+    {% endfor  %}
+  </div>
+</div>
+</br>
+
+{% endblock %}
+

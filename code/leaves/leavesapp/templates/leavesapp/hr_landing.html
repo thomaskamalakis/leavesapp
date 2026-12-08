@@ -1,0 +1,80 @@
+{% extends 'leavesapp/adminbase.html' %}
+
+{% block middle %}
+
+<h3> Καλώς ήρθατε στο πληροφοριακό σύστημα διαχείρισης αδειών </h3>
+<p> Χρησιμοποιήστε το menu στην μπλε μπάρα πάνω δεξιά για να διαχειριστείτε το σύστημα και τα παρακάτω κουμπιά για να καταχωρήσετε αιτήσεις αδειών.</p>
+  
+  <div class="row justify-content-center">
+    <div class="d-flex justify-content-center">
+      <a href="{% url 'leavesapp:hr_leave_create' 'timeoff' %}"class="btn btn-primary button-menu" style="color:white">+ Κανονική </a>
+    </div>      
+    <div class="d-flex justify-content-center">
+      <a href="{% url 'leavesapp:hr_leave_create' 'sickleave' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Αναρρωτική </a>
+    </div>
+    <div class="d-flex justify-content-center">
+      <a href="{% url 'leavesapp:hr_leave_create' 'sickbydec' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Αναρρωτική (με ΥΔ)</a>
+    </div>
+    <div class="d-flex justify-content-center">
+      <a href="{% url 'leavesapp:hr_leave_create' 'hourly' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Ωριαία </a>
+    </div>
+    <div class="d-flex justify-content-center">
+      <a href="{% url 'leavesapp:hr_leave_create' 'parental' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Γονική </a>
+    </div>
+    <div class="d-flex justify-content-center">
+        <a href="{% url 'leavesapp:hr_leave_create' 'special' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Ειδική </a>
+      </div>       
+  </div>
+
+</br>
+
+<div class="row justify-content-center">
+    <div class="d-flex justify-content-center">
+        <a href="{% url 'leavesapp:timeoff_employees_this_year' %}"class="btn btn-primary button-menu" style="color:white">Στατιστικά Τρέχουσας Χρονιάς </a>    
+  </div>
+   <div class="d-flex justify-content-center">
+        <a href="{% url 'leavesapp:timeoff_employees_last_year' %}"class="btn btn-primary button-menu" style="color:white">Στατιστικά Προηγούμενης Χρονιάς </a>    
+  </div>
+</div>      
+<h3> Πρόσφατες αιτήσεις αδειών </h3>
+{% if leaves %}  
+<p> Για το πλήρες ιστορικό χρησιμοποιήστε την <a href='{% url 'leavesapp:stats' %}'> Αναζήτηση </a></p>
+<table id = "leaves" class="table">
+  <thead>
+    <tr>        
+      <th scope="col">Ημερομηνία</th>
+      <th scope="col">Εργαζόμενος</th>
+      <th scope="col">Τύπος</th>
+      <th scope="col">Κατάσταση</th>    
+      <th scope="col">Περιγραφή</th>      
+    </tr>
+  </thead>    
+</tbody>
+{% for leave in leaves %}
+<tr onclick="window.location.replace('{% url 'leavesapp:hr_leave_detail' leave.id %}');">
+  <td>
+  {{ leave.start|date:"Y-m-d" }}
+  </td>
+  <td>
+    <a href="{{ leave.applicant.hr_review_url }}">
+      {{ leave.applicant.display_name }}
+      </a>
+  </td>    
+  <td>
+  {{ leave.leave_type_display }}
+  </td>
+  <td>
+  {{ leave.status }}
+  </td>
+  <td>
+    {{ leave.info }}    
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>Δεν έχουν καταχωρηθεί άδειες.</p>
+{% endif %}
+
+{% endblock %}

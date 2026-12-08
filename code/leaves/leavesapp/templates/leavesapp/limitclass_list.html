@@ -1,0 +1,62 @@
+{% extends 'leavesapp/adminbase.html' %}
+{% block middle %}
+
+  
+<script>
+    $(document).ready(function() {
+      $('#limitclasses').DataTable({
+        "lengthChange": false
+      }
+      );
+    });
+  </script>
+<div class="row">
+  <div class="col">
+    <h3> Κλάσεις ορίων </h3>
+  </div>
+  <div class="d-flex justify-content-end">
+  <a href="{% url 'leavesapp:limitclass_create' %}" class="btn btn-primary" >
+    + Νέα κλάση
+  </a>
+  </div>
+</div> 
+</br>
+{% if limitclasses %}  
+<table id = "limitclasses" class="table">
+    <thead>
+      <tr>
+        <th scope="col">Τίτλος</th>
+        <th scope="col">Κανονική (Τρέχον)</th>
+        <th scope="col">Κανονική (Προηγούμενο)</th>
+        <th scope="col">Ωριαία</th>
+        <th scope="col">Αναρρωτική (με ΥΔ)</th>
+      </tr>
+    </thead>    
+  </tbody>
+  {% for limitclass in limitclasses %}
+  <tr onclick="window.location.replace('{% url 'leavesapp:limitclass_detail' limitclass.id %}');">
+    <td>
+    {{ limitclass.title }}
+    </td>
+    <td>
+    {{ limitclass.this_year_max }} μέρες/έτος
+    </td>       
+    <td>
+    {{ limitclass.last_year_max }} μέρες/έτος
+    </td>       
+    <td>
+    {{ limitclass.hourly_max }} ώρες/μήνα
+    </td>       
+    <td>
+    {{ limitclass.sick_declaration_max }} ημέρες/χρόνο
+    </td>       
+</tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε καταχωρήσει κλάσεις ορίων</p>
+  {% endif %}
+
+
+{% endblock %}

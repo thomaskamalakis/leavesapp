@@ -1,0 +1,103 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% block middle %}
+
+<h4> Αιτήσεις αδειών τρίτων προς έγκριση</h4>
+</br>
+{% if leaves.pending %}  
+<table id = "pending" class="table">
+    <thead>
+      <tr>        
+        <th scope="col">Ημερομηνία</th>
+        <th scope="col">Εργαζόμενος</th>
+        <th scope="col">Τύπος</th>
+        <th scope="col">Κατάσταση</th>  
+        <th scole="col">Ενέργεια</th>      
+      </tr>
+    </thead>    
+  </tbody>
+  {% for leave in leaves.pending %}
+  <tr>
+    <td>
+    {{ leave.created_date|date:"d-m-Y" }}
+    </td>
+    <td>
+    <a href="{{ leave.applicant.review_url }}">
+    {{ leave.applicant.display_name }}
+    </a>
+    </td>    
+    <td class="myclass">
+    {{ leave.leave_type }}
+    </td>
+    <td>
+    {{ leave.status }}
+    </td>
+    <td>
+    <a href="{{ leave.review_url }}" type="submit" class="btn btn-info tablebutton"> Λεπτομέρειες</a>
+    {% if user in leave.users_to_approve %}
+    <a href="{% url 'leavesapp:process_leave' leave.id 'approve'%}" type="submit" class="btn btn-primary tablebutton"> Έγκριση</a>    
+    <a href="{% url 'leavesapp:process_leave' leave.id 'decline'%}" type="submit" class="btn btn-danger tablebutton"> Απόρριψη</a>
+    {% endif %}
+    </td>
+            
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε άδειες τρίτων προς έγκριση</p>
+
+  {% endif %}
+  <script>
+    $(document).ready(function() {
+      $('#pending').DataTable({
+        "lengthChange": false
+      }
+      );
+    });
+  </script>
+</br>
+</br>
+<h4> Ιστορικό εγκρίσεων αδειών τρίτων</h4>
+
+{% if leaves.past %}  
+<table id = "pending" class="table">
+    <thead>
+      <tr>        
+        <th scope="col">Ημερομηνία</th>
+        <th scope="col">Εργαζόμενος</th>
+        <th scope="col">Τύπος</th>
+        <th scope="col">Κατάσταση</th>        
+      </tr>
+    </thead>    
+  </tbody>
+  {% for leave in leaves.past %}
+  <tr onclick="window.location.replace('{{ leave.review_url }}');">
+    <td>
+    {{ leave.start|date:"Y-m-d" }}
+    </td>
+    <td>
+    {{ leave.applicant.display_name }}
+    </td>    
+    <td>
+    {{ leave.leave_type }}
+    </td>
+    <td>
+    {{ leave.status }}
+    </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε εγκρίνει κάποιες άδειες τρίτων στο παρελθόν</p>
+
+  {% endif %}
+  <script>
+    $(document).ready(function() {
+      $('#past').DataTable({
+        "lengthChange": false
+      }
+      );
+    });
+  </script>
+{% endblock %}

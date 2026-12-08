@@ -1,0 +1,51 @@
+{% extends 'leavesapp/adminbase.html' %}
+{% block middle %}
+
+  
+<script>
+    $(document).ready(function() {
+      $('#departments').DataTable({
+        "lengthChange": false,
+        "pageLength": 50
+      }
+      );
+    });
+  </script>
+<div class="row">
+  <div class="col">
+    <h3> Τμήματα </h3>
+  </div>
+  <div class="d-flex justify-content-end">
+  <a href="{% url 'leavesapp:department_create' %}" class="btn btn-primary" >
+    + Νέο τμήμα
+  </a>
+  </div>
+</div> 
+</br>
+{% if departments %}  
+<table id = "departments" class="table">
+    <thead>
+      <tr>
+        <th scope="col">Τίτλος</th>
+        <th scope="col">Συντομογραφία</th>                
+      </tr>
+    </thead>    
+  </tbody>
+  {% for department in departments %}
+  <tr onclick="window.location.replace('{% url 'leavesapp:department_detail' department.id %}');">
+    <td>
+    {{ department.title }}
+    </td>
+    <td>
+    {{ department.short_code }}
+    </td>       
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε καταχωρήσει τμήματα</p>
+  {% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'leavesapp/adminbase.html' %}
+
+{% block middle %}
+
+  
+<script>
+    $(document).ready(function() {
+      $('#leaves').DataTable({
+        "lengthChange": false,
+        "pageLength": 50
+      }
+      );
+    });
+  </script>
+<div class="row">
+  <div class="col">
+    <h3> Αιτήσεις Αδειών </h3>
+  </div>
+</div>
+
+<div class="row justify-content-center">
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:hr_leave_create' 'timeoff' %}"class="btn btn-primary button-menu" style="color:white">+ Κανονική </a>
+  </div>      
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:hr_leave_create' 'sickleave' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Αναρρωτική </a>
+  </div>
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:hr_leave_create' 'hourly' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Ωριαία </a>
+  </div>
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:hr_leave_create' 'parental' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Γονική </a>
+  </div>
+         
+</div>
+ 
+</br>
+{% if leaves %}  
+<table id = "leaves" class="table">
+    <thead>
+      <tr>        
+        <th scope="col">Ημερομηνία</th>
+        <th scope="col">Εργαζόμενος</th>
+        <th scope="col">Τύπος</th>
+        <th scope="col">Κατάσταση</th>  
+        <th scope="col">Πληροφορίες</th>        
+      </tr>
+    </thead>    
+  </tbody>
+  {% for leave in leaves %}
+  <tr onclick="window.location.replace('{% url 'leavesapp:hr_leave_detail' leave.id %}');">
+    <td>
+    {{ leave.start|date:"Y-m-d" }}
+    </td>
+    <td>
+      <a href="{{ leave.applicant.hr_review_url }}">
+        {{ leave.applicant.display_name }}
+        </a>
+    </td>    
+    <td>
+    {{ leave.leave_type_display }}
+    </td>
+    <td>
+    {{ leave.status }}
+    </td>
+    <td>
+      {{ leave.info }}
+    </td>
+              
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχουν καταχωρηθεί άδειες.</p>
+  {% endif %}
+
+
+{% endblock %}

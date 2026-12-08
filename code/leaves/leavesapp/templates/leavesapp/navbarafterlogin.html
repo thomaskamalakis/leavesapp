@@ -1,0 +1,15 @@
+{% load static %}
+<nav class = "navbar navbar-expand-md justify-content-between fixed-top">
+  {% if user.is_authenticated %}
+  <span class="navbar-text navbar-text-username">
+    Καλώς ήρθες  <i> {{ request.user.username }} </i>
+  </span>
+  <span class="navbar-text nav-link">
+    <a href='{% url 'leavesapp:profile' %}'> Αρχική </a>
+    <a href='{% url 'leavesapp:employee_info' %}'> Υπόλοιπα Αδειών </a>  
+    <a href='{% url 'leavesapp:approve_list' %}'> Εγκρίσεις Τρίτων</a>
+    <a href='{% url 'leavesapp:logout' %}'> Έξοδος</a>       
+  </span>
+
+  {% endif %}
+</nav>

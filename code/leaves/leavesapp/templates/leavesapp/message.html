@@ -1,0 +1,14 @@
+{% extends 'leavesapp/afterbase.html' %}
+
+{% block middle %}
+
+{% if msg %}
+<div class="alert alert-success">
+   <div class="email-message">
+   {{ msg_explain }} 
+   <br>
+   </div>
+</div>
+{% endif %}
+
+{% endblock %}

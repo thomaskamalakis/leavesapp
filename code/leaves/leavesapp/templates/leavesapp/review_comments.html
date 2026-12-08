@@ -1,0 +1,32 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {{ form.media }}
+  
+  </style>
+  {% if not title %}
+  <h3> Αιτιολόγηση Απόφασης </h3>
+  {% else %}
+  <h3> {{ title }} </h3>
+  {% endif %}
+  
+  </br>
+  <a href="{% url 'leavesapp:approve_list' %}"> << Επιστροφή </a>
+  </br>  
+  </br>  
+  
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+
+  <button type="submit" class="btn btn-danger">
+</form>
+    {% if action %} 
+    {{ action }}
+ {% else %}
+    Υποβολή
+{% endif %}
+  </button>
+   
+{% endblock %}

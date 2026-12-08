@@ -1,0 +1,85 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {{ form.media }}
+  <style>
+  span.select2-selection.select2-selection--single {
+  height: 38px;
+  padding: 5px;
+  }
+
+  span.select2-selection__placeholder {
+    font-size: 16px;
+  }
+
+  </style>
+  <h3> Νέα αίτηση κανονικής άδειας </h3>
+  </br>
+  <h5> Πληροφορίες</h5>
+  </br>
+  
+  <p> Έτος αναφοράς: {{ year }} </p>
+  <p> Εγκεκριμένες ημέρες άδειας εντός του έτους αναφοράς: {{ approved }} </p>
+  <p> Όριο ημερών εντός του έτους αναφοράς: {{ limit }} </p>
+  <p> Yπόλοιπο ημερών εντός του έτους αναφοράς: {{ left }} </p>
+  
+  </br>
+  <h5> Καταχωρείστε την αίτηση σας </h5>
+  </br>
+  
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="row">
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Υποβολή</button>
+      </div>      
+    </div>
+    </br>
+    <p id="nodays"> Αριθμός ημερών: {{ requested_days }} </p>    
+  
+    </div>
+  
+  <script>
+  $( function() {
+    $( "#id_start" ).datepicker({
+      dateFormat: "dd-mm-yy",
+      onSelect : onchange_handler
+    });
+    document.getElementById('id_start').readOnly = true;
+  } );
+  $( function() {
+    $( "#id_end" ).datepicker({
+      dateFormat: "dd-mm-yy",
+      onSelect : onchange_handler
+    });
+    document.getElementById('id_end').readOnly = true;
+  } );
+
+  function onchange_handler() {
+    date_start = document.getElementById('id_start').value;
+    date_end = document.getElementById('id_end').value;
+    console.log(date_start);
+    console.log(date_end);
+    $.ajax({
+      type: "GET",
+      url: "{% url 'leavesapp:calcworkingdays' %}",
+      data: {
+         date_start: date_start,
+         date_end: date_end
+      },
+      success: function(data) {
+        console.log(data);
+        s = document.getElementById('nodays');
+        s.innerHTML = 'Αριθμός ημερών: ' + data.result 
+      }
+
+    })
+  }
+
+  </script>
+  
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {{ form.media }}
+  <style>
+  span.select2-selection.select2-selection--single {
+  height: 38px;
+  padding: 5px;
+  }
+
+  span.select2-selection__placeholder {
+    font-size: 16px;
+  }
+
+  </style>
+  <h3> Νέα αίτηση Ωριαίας άδειας </h3>
+  </br>
+  
+  </br>
+  <h5> Καταχωρείστε την αίτηση σας </h5>
+  </br>
+  
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="row">
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Υποβολή</button>
+      </div>      
+    </div>
+  </form>
+  
+  <script>
+  $( function() {
+    $( "#id_start" ).datepicker({
+      dateFormat: "dd-mm-yy"
+    });
+    document.getElementById('id_start').readOnly = true;
+  } );
+  </script>
+  
+
+{% endblock %}

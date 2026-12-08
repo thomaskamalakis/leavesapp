@@ -1,0 +1,21 @@
+{% load static %}
+<nav class = "navbar navbar-expand-md justify-content-between fixed-top">
+  {% if user.is_authenticated %}
+  <span class="navbar-text navbar-text-username">
+    Καλώς ήρθες  <i> {{ request.user.username }} </i>
+  </span>
+  <span class="navbar-text nav-link">
+    <a href='{% url 'leavesapp:hr_view' %}'> Αρχική </a>
+    <a href='{% url 'leavesapp:stats' %}'> Αναζήτηση </a>    
+    <a href='{% url 'leavesapp:employee_list' %}'> Εργαζόμενοι </a>
+    <a href='{% url 'leavesapp:children_list' %}'> Τέκνα </a>
+    {% if perms.leavesapp.full_hr %}    
+    <a href='{% url 'leavesapp:department_list' %}'> Τμήματα </a>
+    <a href='{% url 'leavesapp:limitclass_list' %}'> Κλάσεις </a>
+    <a href='{% url 'leavesapp:holiday_list' %}'> Αργίες </a>
+    {% endif %}
+    <a href='{% url 'leavesapp:logout' %}'> Έξοδος</a>         
+  </span>
+
+  {% endif %}
+</nav>

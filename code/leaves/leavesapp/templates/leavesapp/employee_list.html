@@ -1,0 +1,68 @@
+{% extends 'leavesapp/adminbase.html' %}
+
+{% block middle %}
+
+  
+<script>
+    $(document).ready(function() {
+      $('#employees').DataTable({
+        "lengthChange": false,
+        "pageLength": 100
+      }
+      );
+    });
+  </script>
+<div class="row">
+  <div class="col">
+    <h3> Εργαζόμενοι </h3>
+  </div>
+  <div class="d-flex justify-content-end">
+  <a href="{% url 'leavesapp:employee_create' %}" class="btn btn-primary" >
+    + Νέος εργαζόμενος
+  </a>
+  </div>
+</div> 
+</br>
+{% if employees %}  
+<table id = "employees" class="table">
+    <thead>
+      <tr>
+        <th scope="col">Εργαζόμενος</th>        
+        <th scope="col">Τμήμα</th>   
+        <th scope="col">Τέκνα (Σχολ. Ηλικία)</th>   
+        <th scope="col"></th> 
+        <th scope="col"></th>                 
+      </tr>
+    </thead>    
+  </tbody>
+  {% for employee in employees %}
+  <tr>
+    <td>
+    {{ employee.display_name }} ({{ employee.email }})
+    </td>
+    <td>
+    {{ employee.department.title }}
+    </td>
+    <td>
+    {{ employee.no_children_sa }}
+    </td>
+    <td>
+    <a href="{% url 'leavesapp:employee_detail' employee.id %}" type="submit" class="btn btn-info tablebutton"> Επεξεργασία </a>      
+    </td>
+    <td>
+    {% if employee.has_class %}
+    <a href="{% url 'leavesapp:hr_review_employee' employee.id %}" type="submit" class="btn btn-info tablebutton"> Στατιστικά </a>
+    {% else %}
+    <p class="tablewarning"> Κλάση; </p>
+    {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε καταχωρήσει εργαζόμενους</p>
+  {% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+  {{ form.media }}
+  
+  </style>
+  {% if not title %}
+  <h3> Λεπτομέρειες Αδείας </h3>
+  {% else %}
+  <h3> {{ title }} </h3>
+  {% endif %}
+  
+  </br>
+  {% if not backlink %}
+  <a href="{% url 'leavesapp:profile' %}"> << Επιστροφή στην αρχική </a>
+  {% else %}
+  <a href="{{ backlink }}"> << Επιστροφή στην αρχική </a>
+  {% endif %}
+  </br>  
+  </br>  
+  
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+  </form>
+  {% if can_delete %}
+  <button type="button" class="btn btn-danger" onclick="delete_obj()">
+    Διαγραφή
+  </button>
+  {% endif %}
+
+  <script>
+    function delete_obj() {
+    var result = confirm("Είστε σίγουροι;");
+    if (result) {
+      window.location.replace('{% url 'leavesapp:emp_leave_delete' form.instance.pk %}');
+    }
+  }
+  </script>
+  
+{% endblock %}

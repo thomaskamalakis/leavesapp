@@ -1,0 +1,21 @@
+{% extends 'registration/base.html' %}
+
+{% block middle %}
+
+{% if msg %}
+<div class="alert alert-success">
+   <div class="email-message">
+   {{ msg_explain }} 
+   <br>
+   </div>
+   <br>
+   <div>
+   Συνδεθείτε ξανά κάνοντας κλικ <a href="{% url 'leavesapp:index' %}"> εδώ</a>
+   </br>
+</br>
+   Μεταβείτε στην κεντρική σελίδα του ιδρύματος κάνοντας κλικ <a href="https://www.hua.gr"> εδώ</a>
+   </div>
+</div>
+{% endif %}
+
+{% endblock %}

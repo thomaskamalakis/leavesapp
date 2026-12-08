@@ -1,0 +1,62 @@
+{% extends 'leavesapp/adminbase.html' %}
+
+{% block middle %}
+
+  
+<script>
+    $(document).ready(function() {
+      $('#children').DataTable({
+        "lengthChange": false,
+        "pageLength": 50
+      }
+      );
+    });
+  </script>
+<div class="row">
+  <div class="col">
+    <h3> Τέκνα </h3>
+  </div>
+  <div class="d-flex justify-content-end">
+  <a href="{% url 'leavesapp:child_create' %}" class="btn btn-primary" >
+    + Νέο τέκνο
+  </a>
+  </div>
+</div> 
+</br>
+{% if children %}  
+<table id = "children" class="table">
+    <thead>
+      <tr>
+        <th scope="col">Όνομα</th>
+        <th scope="col">Επώνυμο</th>
+        <th scope="col">Γονείς</th>
+        <th scope="col">Ηλικία</th>        
+      </tr>
+    </thead>    
+  </tbody>
+  {% for child in children %}
+  <tr onclick="window.location.replace('{% url 'leavesapp:child_detail' child.id %}');">
+    <td>
+    {{ child.given_name }}
+    </td>
+    <td>
+    {{ child.surname }}
+    </td>    
+    <td>
+    {% for parent in child.parents.all %}
+    {{ parent.display_name }}
+    {% endfor %}
+    </td>
+    <td>
+    {{child.age}}    
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε καταχωρήσει τέκνα</p>
+  {% endif %}
+
+
+{% endblock %}

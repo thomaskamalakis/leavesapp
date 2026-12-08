@@ -1,0 +1,102 @@
+{% extends 'leavesapp/afterbase.html' %}
+{% load crispy_forms_tags %}
+
+{% block middle %}
+<h3> Εφαρμογή Αδειών </h3>
+<p> Καλώς ήρθατε! </p>
+</br>
+{% if to_approve %}
+<div class="alert alert-danger" role="alert">
+  <strong>
+    {{ to_approve }}
+  </strong>
+</br>
+</br>
+  Μεταβείτε <a href="{% url 'leavesapp:approve_list' %}"> εδώ </a>
+</div>
+</br>
+{% endif %}
+
+<h4> Τα στοιχεία σας </h4>
+<p> Όνομα: {{ employee.given_name }} </p>
+<p> Επώνυμο: {{ employee.surname }} </p>
+<p> Τμήμα: {{ employee.department.title }} </p>
+</br>
+{% if employee.is_hr %}
+<h4> Διαχείριση Συστήματος </h4>
+<p> Ο λογαριασμός σας έχει δικαιώματα διαχειριστή. Πατήστε <a href="{% url 'leavesapp:hr_view' %}"> εδώ </a> για να διαχειριστείτε το σύστημα. </p>
+</br>
+{% endif %}
+<h4> Οι αιτήσεις σας </h4>
+
+<div class="row justify-content-center">
+  <div class="d-flex justify-content-center">
+    <a href="{{ url_create_this_year }}"class="btn btn-primary button-menu" style="color:white">+ Κανονική ({{this_year}}) </a>
+  </div>      
+  <div class="d-flex justify-content-center">
+    <a href="{{ url_create_last_year }}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Κανονική ({{pre_year}}) </a>
+  </div>      
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:sick_create' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Αναρρωτική </a>
+  </div>
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:sick_by_dec_create' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Αναρρωτική (με ΥΔ)</a>
+  </div>  
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:hourly_create' %}" type="submit" class="btn btn-primary button-menu" style="color:white">+ Ωριαία </a>    
+  </div>
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:parental_create' %}" type="submit" class="btn btn-primary button-menu" style="color:white" >+ Γονική </a>    
+  </div>
+  <div class="d-flex justify-content-center">
+    <a href="{% url 'leavesapp:special_create' %}" type="submit" class="btn btn-primary button-menu" style="color:white" >+ Ειδική </a>    
+  </div>
+        
+        
+</div>
+</br>
+
+{% if leaves %}  
+<table id = "leaves" class="table">
+    <thead>
+      <tr>        
+        <th scope="col">Ημερομηνία</th>        
+        <th scope="col">Τύπος</th>
+        <th scope="col">Κατάσταση</th>        
+      </tr>
+    </thead>    
+  </tbody>
+  {% for leave in leaves %}
+  <tr onclick="window.location.replace('{{ leave.detail_url }}');">
+    <td>
+    {{ leave.start|date:"Y-m-d" }}
+    </td>
+    <td>
+    {{ leave.leave_type_display }}
+    </td>
+    <td>
+    {{ leave.status }}
+    </td>
+            
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  {% else %}
+  <p>Δεν έχετε κάνει κάποια αίτηση.</p>
+  {% endif %}
+
+  <script>
+    $(document).ready(function() {
+      $('#leaves').DataTable({
+        "lengthChange": false,
+        "pageLength": 100,
+        "order": [[0, 'desc']]
+      }
+      );
+    });
+  </script>
+
+
+
+{% endblock %}
